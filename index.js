@@ -37,9 +37,10 @@ async function run() {
 
 
          app.get('/products', async(req, res) => {
-            // const  cursor = productsCollection.find().sort({ price_min: -1 }).limit(5);
-
-            const  cursor = productsCollection.find();
+            // const projectFields = {title: 1, price_min: 1,price_max: 1, images: 1};
+            // const  cursor = productsCollection.find().sort({ price_min: -1 }).limit(5).project(projectFields);
+            
+            const cursor = productsCollection.find();
             const result = await cursor.toArray();
             res.send(result);
 
@@ -78,6 +79,13 @@ async function run() {
             const result = await productsCollection.deleteOne(query);
             res.send(result);
          });
+
+         // bids related apis
+         app.get('/bids', async(req, res) => {
+            const cursor = bidsCollection.find();
+            const result = await cursor.toArray();
+            res.send(result);
+         })
 
          await client.db("admin").command({ ping: 1 });
          console.log("Pinged your deployment. You successfully connected to MongoDB!");
