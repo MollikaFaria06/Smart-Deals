@@ -37,6 +37,8 @@ async function run() {
 
 
          app.get('/products', async(req, res) => {
+            // const  cursor = productsCollection.find().sort({ price_min: -1 }).limit(5);
+
             const  cursor = productsCollection.find();
             const result = await cursor.toArray();
             res.send(result);
